@@ -1,0 +1,29 @@
+Json Data Explanation:
+
+1. Root key "data":
+   - Acts as a container for multiple test case entries.
+   - The test framework reads this key to retrieve all test data records as a list.
+
+2. Each item inside the "data" array is a dictionary (JSON object) representing one set of test inputs:
+   - "userEmail": Username/email used to login.
+   - "userPassword": Password for login.
+   - "productName": The product to add to the cart during the test.
+   - "country": The delivery country to use during checkout.
+
+3. Purpose:
+   - This structure supports data-driven testing, where the same test logic runs multiple times
+     with different inputs without modifying the test code.
+   - The test script loads this JSON, extracts each dictionary in "data", and uses its values
+     as parameters to interact with the web application.
+
+4. Why JSON format?
+   - JSON is a lightweight, human-readable, and language-independent format for structured data.
+   - Easily editable and extensible to add more test cases or fields.
+   - Simple to parse in Python with built-in `json` library.
+   - Supports nested data structures, allowing complex test data if needed.
+
+5. How it works with your test:
+   - The test script reads this JSON file.
+   - Uses `pytest.mark.parametrize` to loop over each dictionary in "data".
+   - For each iteration, test data is passed as an argument (`test_list_item`) to the test function.
+   - Test steps are executed using values from the current dictionary, making tests flexible and reusable.

@@ -1,0 +1,17 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+
+
+# Ignore PyCharm/IntelliJ IDEA project settings
+.idea/
+
+# Ignore Python bytecode
+__pycache__/
+*.pyc
+
+# Ignore IntelliJ IDEA module files
+*.iml
+
+# Ignore all HTML files
+*.html
