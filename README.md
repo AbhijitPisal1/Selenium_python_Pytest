@@ -7,7 +7,7 @@ Welcome to the **Selenium_python_Pytest Repository**. This repository is designe
 3. [Installation Instructions](#installation-instructions)
 4. [Folder Structure](#folder-structure)
    - [Selenium Basics](#selenium-basics)
-   - [Pytest Demo Tests](#pytest-demo-tests)
+   - [Tests](#tests)
    - [Page Objects (POM)](#page-objects-pom)
    - [End-to-End Tests](#end-to-end-tests)
    - [Test Data](#test-data)
@@ -57,22 +57,19 @@ The repository is organized into several folders to help you learn and practice 
 1. SeleniumBasics:
 A collection of Selenium automation scripts demonstrating core Selenium WebDriver concepts like browser actions, alerts, window handling, iframes, scrolling, and more.
 
-2. pytest_demo:
-Contains test files demonstrating usage of **Pytest** for test case organization, reporting, and validation. Also includes `report.html` for test reports.
-
-3. PageObjects (POM):
+2. PageObjects (POM):
 Implements the **Page Object Model** design pattern using separate classes for different web pages like `login.py`, `checkout.py`, and `shop.py`.
 
-4. tests:
-Includes end-to-end test scripts that integrate data-driven testing and the Page Object Model. These tests demonstrate complete user workflows like purchasing products on a sample e-commerce site.
+3. tests:
+Contains end-to-end, unit, and Pytest example scripts, including data-driven and Page Object Model tests, demonstrating complete workflows and modular test cases
 
-5. data:
+4. data:
 Contains supporting test data files such as `testData.json` for data-driven testing and `dataExplain.txt` for reference or documentation.
 
-6. utils:
+5. utils:
 Includes utility modules like `browserUtils.py` which encapsulate reusable browser-related helper methods.
 
-7. Root Files:
+6. Root Files:
 - `conftest.py`: Pytest configuration and fixtures setup.
 - `pytest.ini`: Pytest configuration file to define markers, paths, etc.
 
