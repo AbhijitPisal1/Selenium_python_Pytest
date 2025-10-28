@@ -6,12 +6,12 @@ import pytest
 # Add project root directory to sys.path to enable imports from PageObjects
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from PageObjects.login import LoginPage
-from PageObjects.shop import ShopPage
-from PageObjects.checkout import CheckoutPage
+from page_objects.login import LoginPage
+from page_objects.shop import ShopPage
+from page_objects.checkout import CheckoutPage
 
 # Load test data from external JSON file as a list of dictionaries
-test_data_path = '../data/testData.json'
+test_data_path = '../../data/testData.json'
 with open(test_data_path) as f:
     testdata = json.load(f)
     test_list = testdata['data']

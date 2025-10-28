@@ -1,0 +1,161 @@
+===============================================================
+                    Pytest Unittest Notes
+===============================================================
+
+⚙️ Categorizing Tests Using Markers
+
+1️⃣ Add Custom Markers to Tests
+------------------------------
+Add meaningful markers to your test functions or classes to categorize them for selective runs.
+
+Example:
+import pytest
+
+@pytest.mark.both_positive
+def test_addition_positive():
+    ...
+
+2️⃣ Register Custom Markers
+--------------------------
+You must register custom markers in a pytest.ini file to avoid warnings.
+
+Example:
+# pytest.ini
+[pytest]
+markers =
+    both_positive: tests where both inputs are positive
+    one_negative: tests with one negative input
+    both_negative: tests where both inputs are negative
+
+3️⃣ Run Tests with a Specific Marker
+-----------------------------------
+Run only tests with a certain marker:
+python -m pytest -m both_negative -v
+
+===============================================================
+
+🏃 Running Tests from the Terminal
+---------------------------------
+
+Run All Tests:
+cd [target_folder]
+python -m pytest
+
+Run Tests in Verbose Mode:
+python -m pytest -v
+
+Run Tests by Keyword:
+python -m pytest -k "addition"
+
+Run Specific Test File or Function:
+python -m pytest tests/test_calculator.py
+python -m pytest tests/test_calculator.py::test_addition_positive
+
+Run Tests with Specific Marker:
+python -m pytest -m both_positive
+
+===============================================================
+
+🧩 Using @pytest.mark.parametrize
+---------------------------------
+Parameterization allows running a single test with multiple sets of inputs.
+
+Example:
+import pytest
+from calculator import Calculator
+
+@pytest.mark.parametrize("num1, num2, expected_result", [
+    (20, 50, -30),
+    (50, 70.50, -20.50)
+])
+def test_difference_para(num1, num2, expected_result):
+    calci = Calculator(num1, num2)
+    assert calci.calc_diff() == expected_result
+
+===============================================================
+
+🚫 Skipping & Expected Failures
+-------------------------------
+Marker       | Meaning                                        | Example
+-------------|-----------------------------------------------|---------------------------------------------
+@skip        | Skips the test unconditionally                | @pytest.mark.skip(reason="Feature not implemented")
+@xfail       | Runs the test but marks it as expected to fail | @pytest.mark.xfail(reason="Known bug #123")
+
+===============================================================
+
+🧾 Test Identification Rules
+----------------------------
+Module Names:
+- Must start with test_ or end with _test
+
+Function Names:
+- Must start with test_
+
+===============================================================
+
+⚙️ Customizing Defaults with pytest.ini
+---------------------------------------
+Example:
+[pytest]
+addopts = -v --maxfail=3 --disable-warnings
+testpaths = tests
+python_files = test_*.py
+python_functions = test_*
+
+===============================================================
+
+🧠 Commonly Used Pytest Command-Line Options
+-------------------------------------------
+Option          | Description                     | Example
+---------------|---------------------------------|--------------------------
+-v             | Verbose output                  | pytest -v
+-q             | Quiet mode                       | pytest -q
+--maxfail=N    | Stop after N test failures       | pytest --maxfail=3
+-x             | Stop on first failure            | pytest -x
+--disable-warnings | Hide warnings                 | pytest -v --disable-warnings
+-k EXPRESSION  | Run tests matching name pattern  | pytest -k "addition"
+-m MARKEXPR    | Run tests by marker             | pytest -m "both_positive"
+--tb=short/line/native | Control traceback style   | pytest --tb=short
+--durations=5  | Show 5 slowest tests             | pytest --durations=5
+
+===============================================================
+
+⚡ Running Tests in Parallel
+----------------------------
+Install pytest-xdist:
+pip install pytest-xdist
+
+Run Tests Across Multiple CPUs:
+pytest -n 4       # Run using 4 CPU cores
+pytest -n auto    # Automatically detect number of CPUs
+
+===============================================================
+
+📊 Generating Test Reports
+--------------------------
+Generate an HTML Report:
+pip install pytest-html
+pytest --html=report.html --self-contained-html
+
+Generate an XML Report (for CI tools like Jenkins):
+pytest --junitxml=report.xml
+
+===============================================================
+
+🧮 Combining Multiple Options
+-----------------------------
+Example:
+pytest -v -m both_positive --maxfail=2 --html=report.html
+
+===============================================================
+
+🔍 Useful Plugins to Explore
+----------------------------
+Plugin                 | Purpose
+----------------------|--------------------------------
+pytest-xdist           | Parallel test execution
+pytest-html            | Generate HTML reports
+pytest-cov             | Code coverage reports
+pytest-rerunfailures   | Re-run flaky tests
+pytest-mock            | Easy mocking for unit tests
+"""

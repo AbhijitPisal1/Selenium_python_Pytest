@@ -72,7 +72,10 @@ def pytest_runtest_makereport(item):
 
 
 def _capture_screenshot(file_name):
-    driver.get_screenshot_as_file(file_name)
+    if driver is not None:
+        driver.get_screenshot_as_file(file_name)
+    else:
+        print(f"Skipping screenshot, no driver available for {file_name}")
 
 """
     What is a fixture?

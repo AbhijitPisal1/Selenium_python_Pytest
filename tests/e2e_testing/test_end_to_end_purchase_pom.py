@@ -1,7 +1,7 @@
 import os
 import sys
 
-from PageObjects.checkout import CheckoutPage
+from page_objects.checkout import CheckoutPage
 
 # Add parent directory to sys.path to import PageObjects package properly
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -17,8 +17,8 @@ from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
 # Import page objects
-from PageObjects.login import LoginPage
-from PageObjects.shop import ShopPage
+from page_objects.login import LoginPage
+from page_objects.shop import ShopPage
 
 
 def test_e2e(browserInstance):
