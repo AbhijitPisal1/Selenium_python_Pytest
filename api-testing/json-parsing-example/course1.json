@@ -1,0 +1,24 @@
+{
+  "dashboard": {
+  "purchaseAmount": 100,
+  "website": "Test@example.com"
+  },
+  "courses" : [
+
+    {
+      "title" : "Selenium Python",
+      "price" : 50,
+      "copies" : 6
+    },
+    {
+      "title": "cypress",
+      "price": 40,
+      "copies": 3
+    },
+    {
+      "title": "playwright Python",
+      "price": 30,
+      "copies": 5
+    }
+  ]
+}

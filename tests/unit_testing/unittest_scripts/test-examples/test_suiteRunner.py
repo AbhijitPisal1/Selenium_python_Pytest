@@ -22,22 +22,28 @@ import test_mainCalculator_v1
 
 # 2. Create a TestLoader
 # TestLoader finds and loads test cases from modules or classes.
+# Helps automatically discover tests in a module or directory.
 loader = unittest.TestLoader()
 
 # 3. Create a TestSuite
 # TestSuite is a container to hold test cases and/or other test suites.
+#A collection of test cases or test methods that you can run together.
 suite = unittest.TestSuite()
 
 # 4. Add tests to the suite
 
-# 4a. Load all test cases from a module
+# 4a. Load all test cases from a module --> Loads all TestCase classes in a module. Optionally match method names with pattern.
 suite.addTests(loader.loadTestsFromModule(test_mainCalculator_v1))
 
-# 4b. Load all test methods from a specific class
+# 4b. Load all test methods from a specific class--> Loads all test methods from a single TestCase class.
 suite.addTests(loader.loadTestsFromTestCase(test_calculator.TestCalculator))
 
+# loadTestsFromName(name, module=None) --> Loads a test by name (method, class, or module).
+# loadTestsFromNames(names, module=None) -->  Loads multiple tests specified by a list of names.
+# discover(start_dir, pattern='test*.py', top_level_dir=None) --> Automatically finds all test files in a directory and loads them. This is the most commonly used in frameworks.
 # 5. Create a TextTestRunner
 # TextTestRunner runs the test suite and prints results to the console.
+#Runs the tests and shows results in the console.
 # 'verbosity=2' gives detailed output for each test (pass/fail/skip).
 runner = unittest.TextTestRunner(verbosity=2)
 
